@@ -17,14 +17,14 @@ export function CertificatePage() {
   return (
     <div className="min-h-screen bg-surface p-4 sm:p-8">
       <div className="no-print mx-auto mb-4 flex max-w-4xl items-center justify-between"><Link to="/learning">← Back to My learning</Link><Button onClick={() => window.print()}><Printer className="size-4" aria-hidden />Print or save as PDF</Button></div>
-      <main id="main" className="mx-auto max-w-4xl rounded-lg border-[10px] border-double border-navy-800 bg-white p-8 text-center shadow-card sm:p-14" aria-label="Certificate of completion">
-        <Award className="mx-auto size-12 text-brand-600" aria-hidden />
+      <main id="main" className="mx-auto max-w-4xl paper rounded-lg border-[10px] border-double border-ink bg-ivory p-8 text-center shadow-card sm:p-14" aria-label="Certificate of completion">
+        <Award className="mx-auto size-12 text-terracotta-600" aria-hidden />
         <p className="mt-3 text-sm font-semibold uppercase tracking-[0.25em] text-ink-muted">{data.organisation}</p>
-        <h1 className="mt-4 text-3xl font-semibold text-navy-900 sm:text-4xl">Certificate of Completion</h1>
+        <h1 className="display-lg mt-4">Certificate of Completion</h1>
         <p className="mt-8 text-ink-soft">This certifies that</p>
-        <p className="mt-2 border-b border-line pb-3 text-3xl font-semibold text-ink sm:text-4xl" data-testid="cert-name">{data.learner_name}</p>
+        <p className="mt-2 border-b border-line pb-3 font-display text-4xl italic text-ink sm:text-5xl" data-testid="cert-name">{data.learner_name}</p>
         <p className="mt-6 text-ink-soft">has completed all the required lessons and passed the final assessment for</p>
-        <p className="mt-2 text-2xl font-semibold text-brand-700" data-testid="cert-course">{data.course_title}</p>
+        <p className="mt-2 font-display text-3xl text-brand-700" data-testid="cert-course">{data.course_title}</p>
         <p className="mt-1 text-sm text-ink-muted">Approximately {fmtMinutes(data.course_minutes)} of guided learning</p>
         <dl className="mt-10 grid gap-6 text-sm sm:grid-cols-3">
           <div><dt className="text-ink-muted">Date of completion</dt><dd className="mt-1 font-medium">{fmtDate(data.issued_at)}</dd></div>

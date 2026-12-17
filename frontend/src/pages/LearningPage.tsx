@@ -30,7 +30,7 @@ export function LearningPage() {
       ) : <EmptyState icon={<ClipboardList className="size-6" />} title="No assessments taken yet">Knowledge checks and final assessments you submit will be listed here with their feedback.</EmptyState>}</TabPanel>
       <TabPanel id="certs" value={tab}>{certs.data?.length ? (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">{certs.data.map((c) => (
-          <li key={c.id} className="flex items-center gap-4 rounded-lg border border-line bg-white p-4 shadow-card"><Award className="size-9 shrink-0 text-brand-600" aria-hidden /><div className="min-w-0 flex-1"><p className="truncate font-medium">{c.course_title}</p><p className="text-xs text-ink-muted">Issued {fmtDate(c.issued_at)} · {c.reference}</p></div><LinkButton size="sm" variant="secondary" to={`/certificates/${c.id}`}>View</LinkButton></li>))}</ul>
+          <li key={c.id} className="flex items-center gap-4 rounded-xl border border-line bg-ivory p-4 shadow-card"><Award className="size-9 shrink-0 text-brand-600" aria-hidden /><div className="min-w-0 flex-1"><p className="truncate font-medium">{c.course_title}</p><p className="text-xs text-ink-muted">Issued {fmtDate(c.issued_at)} · {c.reference}</p></div><LinkButton size="sm" variant="secondary" to={`/certificates/${c.id}`}>View</LinkButton></li>))}</ul>
       ) : <EmptyState icon={<Award className="size-6" />} title="No certificates yet">Complete every required lesson and pass the final assessment to earn a completion certificate.</EmptyState>}</TabPanel>
     </>
   );

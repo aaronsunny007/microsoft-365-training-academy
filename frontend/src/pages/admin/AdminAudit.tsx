@@ -15,7 +15,7 @@ export default function AdminAudit() {
       {log.isLoading ? <PageSkeleton /> : log.error ? <ErrorState error={log.error} retry={log.refetch} /> : log.data?.items.length ? (
         <>
           <DataTable caption="Audit log" columns={["When", "Who", "Action", "Target", "Detail"]}>{log.data.items.map((a) => (
-            <tr key={a.id}><td className="whitespace-nowrap px-4 py-2.5">{fmtDateTime(a.created_at)}</td><td className="px-4 py-2.5">{a.actor}</td><td className="px-4 py-2.5"><code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{a.action}</code></td><td className="px-4 py-2.5 text-ink-soft">{a.target_type}</td>
+            <tr key={a.id}><td className="whitespace-nowrap px-4 py-2.5">{fmtDateTime(a.created_at)}</td><td className="px-4 py-2.5">{a.actor}</td><td className="px-4 py-2.5"><code className="rounded bg-stone px-1.5 py-0.5 text-xs">{a.action}</code></td><td className="px-4 py-2.5 text-ink-soft">{a.target_type}</td>
               <td className="max-w-xs truncate px-4 py-2.5 text-xs text-ink-muted" title={JSON.stringify(a.detail)}>{Object.entries(a.detail ?? {}).map(([k, v]) => `${k}: ${String(v)}`).join(", ")}</td></tr>))}</DataTable>
           <Pagination page={page} pageSize={25} total={log.data.total} onPage={setPage} />
         </>

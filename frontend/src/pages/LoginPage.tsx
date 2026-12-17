@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { Brand } from "@/components/Brand";
 import { Alert } from "@/components/ui/feedback";
 import { useTitle } from "@/components/ui/layout";
 import { Button, TextField } from "@/components/ui/primitives";
@@ -33,29 +34,35 @@ export function LoginPage() {
     } catch (e) { setError(e instanceof ApiError ? e.message : "Sign-in failed. Please try again."); }
   });
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="hidden bg-navy-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <Link to="/" className="font-semibold !text-white no-underline">M365 Training Academy</Link>
-        <div><h2 className="max-w-md text-3xl font-semibold leading-tight text-white">Practical skills, measurable progress.</h2><p className="mt-3 max-w-md text-white/75">Learn Microsoft 365 apps through guided lessons, hands-on exercises and assessments with instant feedback.</p></div>
-        <p className="text-xs text-white/60">Independent educational project. Not affiliated with Microsoft.</p>
+    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+      <aside className="paper relative hidden overflow-hidden bg-ink p-12 text-ivory lg:flex lg:flex-col lg:justify-between">
+        <div aria-hidden className="absolute -right-16 top-24 size-72 rounded-full bg-terracotta/90" />
+        <div aria-hidden className="absolute -left-10 bottom-32 size-48 rounded-full bg-brand-600/80" />
+        <div aria-hidden className="absolute bottom-24 right-24 size-12 rounded-full bg-mustard" />
+        <Brand tone="light" className="relative" />
+        <div className="relative"><h2 className="display-lg max-w-md !text-ivory">Practical skills, <em className="!text-mustard">measurable</em> progress.</h2><p className="mt-5 max-w-md text-lg text-ivory/80">Learn Microsoft 365 apps through guided lessons, hands-on exercises and assessments with instant feedback.</p></div>
+        <p className="relative text-xs text-ivory/70">Independent educational project. Not affiliated with Microsoft.</p>
       </aside>
-      <main id="main" className="flex items-center justify-center p-6">
-        <div className="w-full max-w-sm">
-          <h1 className="text-2xl">Sign in</h1>
-          <p className="mt-1 text-sm text-ink-soft">Use the account provided by your administrator.</p>
-          <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4" aria-label="Sign in form">
+      <main id="main" className="flex items-center justify-center p-6 sm:p-10">
+        <div className="rise w-full max-w-sm">
+          <Brand className="mb-10 lg:hidden" />
+          <p className="eyebrow">Welcome back</p>
+          <h1 className="display-md mt-2">Sign in</h1>
+          <p className="mt-2 text-sm text-ink-soft">Use the account provided by your administrator.</p>
+          <form onSubmit={onSubmit} noValidate className="mt-7 space-y-4" aria-label="Sign in form">
             {error && <Alert kind="error">{error}</Alert>}
             <TextField label="Email address" type="email" autoComplete="username" error={errors.email?.message} {...register("email")} />
             <TextField label="Password" type="password" autoComplete="current-password" error={errors.password?.message} {...register("password")} />
             <Button type="submit" loading={isSubmitting} className="w-full">Sign in</Button>
           </form>
           {import.meta.env.DEV && (
-            <div className="mt-8 rounded-lg border border-dashed border-line p-3 text-sm">
+            <div className="mt-8 rounded-xl border border-dashed border-line-strong p-3 text-sm">
               <p className="font-medium">Development demo accounts</p>
               <p className="text-xs text-ink-muted">Fictional users. The password is the DEMO_PASSWORD in backend/.env.</p>
-              <div className="mt-2 flex flex-wrap gap-2">{DEMOS.map(([l, e]) => <button key={e} type="button" className="rounded-md border border-line px-2 py-1 text-xs hover:bg-brand-50" onClick={() => setValue("email", e)}>{l}</button>)}</div>
+              <div className="mt-2 flex flex-wrap gap-2">{DEMOS.map(([l, e]) => <button key={e} type="button" className="rounded-full border border-line-strong px-3 py-1 text-xs hover:bg-stone/50" onClick={() => setValue("email", e)}>{l}</button>)}</div>
             </div>
           )}
+          <p className="mt-8 text-sm"><Link to="/">← Back to the academy</Link></p>
         </div>
       </main>
     </div>

@@ -10,7 +10,7 @@ import { relativeDays } from "@/lib/format";
 import type { Overview } from "@/lib/types";
 
 const pct = (v: number | null) => (v === null ? "–" : `${v}%`);
-const DIST_COLOURS = ["#94a3b8", "#4468e8", "#2543ad", "#146c3a"];
+const DIST_COLOURS = ["#cdc8b8", "#a7b39a", "#526b91", "#4a6040"];
 
 export default function TrainerDashboard() {
   const { data, error, isLoading, refetch } = useQuery({ queryKey: ["trainer-overview"], queryFn: () => api.get<Overview>("/trainer/overview") });
@@ -32,20 +32,20 @@ export default function TrainerDashboard() {
       {t.courses === 0 ? <div className="mt-6"><EmptyState title="No courses yet" action={<LinkButton to="/trainer/courses">Create a course</LinkButton>}>Create and publish a course to see learner analytics here.</EmptyState></div> : (
         <>
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Card className="p-4"><h2 className="mb-1 text-base">Enrolments and completions by course</h2><p className="mb-3 text-xs text-ink-muted">Counts of learners</p>
+            <Card className="p-5"><h2 className="mb-1 text-xl">Enrolments and completions by course</h2><p className="mb-3 text-xs text-ink-muted">Counts of learners</p>
               <div className="h-64" role="img" aria-label={"Bar chart. " + data.courses.map((c) => `${c.title}: ${c.enrolments} enrolled, ${c.completed} completed`).join("; ")}>
-                <ResponsiveContainer width="100%" height="100%"><BarChart data={data.courses.map((c) => ({ ...c, short: c.title.replace("Microsoft ", "").slice(0, 18) }))}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="short" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} /><Tooltip /><Legend />
-                  <Bar isAnimationActive={false} dataKey="enrolments" name="Enrolled" fill="#4468e8" radius={[3, 3, 0, 0]} /><Bar isAnimationActive={false} dataKey="completed" name="Completed" fill="#146c3a" radius={[3, 3, 0, 0]} /></BarChart></ResponsiveContainer></div></Card>
-            <Card className="p-4"><h2 className="mb-1 text-base">Learner progress</h2><p className="mb-3 text-xs text-ink-muted">Learners (per course enrolment) by progress band</p>
+                <ResponsiveContainer width="100%" height="100%"><BarChart data={data.courses.map((c) => ({ ...c, short: c.title.replace("Microsoft ", "").slice(0, 18) }))}><CartesianGrid stroke="#e0dccf" vertical={false} /><XAxis dataKey="short" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} /><Tooltip /><Legend />
+                  <Bar isAnimationActive={false} dataKey="enrolments" name="Enrolled" fill="#526b91" radius={[3, 3, 0, 0]} /><Bar isAnimationActive={false} dataKey="completed" name="Completed" fill="#4a6040" radius={[3, 3, 0, 0]} /></BarChart></ResponsiveContainer></div></Card>
+            <Card className="p-5"><h2 className="mb-1 text-xl">Learner progress</h2><p className="mb-3 text-xs text-ink-muted">Learners (per course enrolment) by progress band</p>
               <div className="h-64" role="img" aria-label={"Bar chart. " + data.progress_distribution.map((d) => `${d.label}: ${d.value}`).join("; ")}>
-                <ResponsiveContainer width="100%" height="100%"><BarChart data={data.progress_distribution}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="label" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} /><Tooltip />
+                <ResponsiveContainer width="100%" height="100%"><BarChart data={data.progress_distribution}><CartesianGrid stroke="#e0dccf" vertical={false} /><XAxis dataKey="label" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} /><Tooltip />
                   <Bar isAnimationActive={false} dataKey="value" name="Enrolments" radius={[3, 3, 0, 0]}>{data.progress_distribution.map((_, i) => <Cell key={i} fill={DIST_COLOURS[i]} />)}</Bar></BarChart></ResponsiveContainer></div></Card>
           </div>
-          <h2 className="mb-3 mt-8 text-lg">Course performance</h2>
+          <h2 className="mb-4 mt-12 text-2xl">Course performance</h2>
           <DataTable caption="Performance of each course" columns={["Course", "Status", "Enrolled", "Completed", "Avg progress", "Avg score", "Pass rate", ""]}>{data.courses.map((c) => (
             <tr key={c.course_id}><td className="px-4 py-2.5 font-medium">{c.title}</td><td className="px-4 py-2.5"><Badge tone={c.status === "published" ? "ok" : "neutral"} className="capitalize">{c.status}</Badge></td><td className="px-4 py-2.5">{c.enrolments}</td><td className="px-4 py-2.5">{c.completed}</td>
               <td className="px-4 py-2.5">{c.avg_progress}%</td><td className="px-4 py-2.5">{pct(c.avg_score)}</td><td className="px-4 py-2.5">{pct(c.pass_rate)}</td><td className="px-4 py-2.5"><Link to={`/trainer/courses/${c.course_id}/report`}>View report<span className="sr-only"> for {c.title}</span></Link></td></tr>))}</DataTable>
-          <h2 className="mb-1 mt-8 text-lg">Learners who may need support</h2><p className="mb-3 text-sm text-ink-soft">{data.definitions.support}</p>
+          <h2 className="mb-1 mt-12 text-2xl">Learners who may need support</h2><p className="mb-3 text-sm text-ink-soft">{data.definitions.support}</p>
           {data.support.length ? (
             <DataTable caption="Learners who may need support" columns={["Learner", "Course", "Progress", "Best score", "Last activity", "Why"]}>{data.support.map((s) => (
               <tr key={s.user_id + s.course_id}><td className="px-4 py-2.5 font-medium">{s.name}<span className="block text-xs font-normal text-ink-muted">{s.department}</span></td><td className="px-4 py-2.5">{s.course_title}</td><td className="px-4 py-2.5">{s.progress_percent}%</td>

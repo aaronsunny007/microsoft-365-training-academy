@@ -238,7 +238,7 @@ function LearnersTab({ course }: { course: EditorCourse }) {
             <legend className="sr-only">Choose learners</legend>
             <div className="max-h-56 space-y-1 overflow-y-auto rounded-md border border-line p-2">
               {learners.data?.map((l) => (
-                <label key={l.id} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm hover:bg-slate-50"><input type="checkbox" className="size-4 accent-brand-600" checked={selected.includes(l.id)} onChange={() => toggle(l.id)} />{l.name}<span className="text-xs text-ink-muted">{l.department}</span></label>
+                <label key={l.id} className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm hover:bg-stone/40"><input type="checkbox" className="size-4 accent-brand-600" checked={selected.includes(l.id)} onChange={() => toggle(l.id)} />{l.name}<span className="text-xs text-ink-muted">{l.department}</span></label>
               ))}
               {learners.data?.length === 0 && <p className="p-2 text-sm text-ink-muted">No active learners found.</p>}
             </div>
